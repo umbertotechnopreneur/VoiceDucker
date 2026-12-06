@@ -1,0 +1,16 @@
+name: Retain Actions artifacts
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  retain:
+    uses: umbertotechnopreneur/VibeKit/.github/workflows/retain-actions-artifacts.yml@4d5b21327ed2ad89ef5a483f50a51a501676807f
+    with:
+      policy_sha: '4d5b21327ed2ad89ef5a483f50a51a501676807f'
