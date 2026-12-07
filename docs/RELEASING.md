@@ -55,6 +55,12 @@ The release has no telemetry, signing certificate, or public MSIX package.
 
 ## Microsoft Store preparation
 
+The framework-dependent Windows MSIX also requires Microsoft .NET Runtime 10
+(`Microsoft.NETCore.App`) matching the package architecture, x64 or Arm64.
+Install the matching runtime separately from [Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
+For a local deployment, `scripts/package-msix.ps1 -Install` checks that prerequisite before building
+or replacing an installed package.
+
 The reserved Store identity is in `Properties/StoreIdentity.json`. Build an unsigned
 upload package with `pwsh -NoProfile -File scripts/package-msix.ps1 -Store -Architecture x64`
 (or `ARM64`). The script generates a separate manifest, checks the packaged

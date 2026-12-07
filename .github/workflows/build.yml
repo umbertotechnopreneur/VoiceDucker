@@ -142,7 +142,9 @@ jobs:
           if ($files.Count -ne 2) { throw 'Both architecture ZIPs are required.' }
           Get-Content artifacts/release/*.zip.sha256 | Set-Content artifacts/release/SHA256SUMS.txt -Encoding ascii
           $notesFile = Join-Path $env:RUNNER_TEMP 'VoiceDucker-release-notes.md'
-          $notes = Get-Content -Raw -LiteralPath "docs/releases/$version.md"
+          $sourceNotes = "docs/releases/$version.md"
+          if (-not (Test-Path -LiteralPath $sourceNotes -PathType Leaf)) { throw "Missing release notes: $sourceNotes" }
+          $notes = Get-Content -Raw -LiteralPath $sourceNotes
           $runtimeNote = 'The Windows x64 and Arm64 ZIPs use the shared Microsoft .NET Runtime 10 (Microsoft.NETCore.App). If you have the matching runtime, extract and run the ZIP immediately. Otherwise, install the matching x64 or Arm64 runtime separately from [Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).'
           @($notes.TrimEnd(), '', '## Windows runtime', '', $runtimeNote) | Set-Content -LiteralPath $notesFile -Encoding utf8
           gh release create $env:RELEASE_TAG $files.FullName artifacts/release/SHA256SUMS.txt --target $env:SOURCE_SHA --title "VoiceDucker $version" --notes-file $notesFile "--draft=$env:IS_DRAFT" --prerelease=false

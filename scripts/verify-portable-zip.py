@@ -14,7 +14,9 @@ RUNTIME_BINARIES = {
 }
 REQUIRED = {
     "VoiceDucker.exe", "VoiceDucker.dll", "VoiceDucker.deps.json", "VoiceDucker.runtimeconfig.json",
-    "Microsoft.UI.Xaml.dll", "NAudio.Wasapi.dll", "README.md", "LICENSE", "third-party-notices/README.md",
+    "Microsoft.UI.Xaml.dll", "Microsoft.UI.Xaml.Controls.dll", "Microsoft.WindowsAppRuntime.dll",
+    "Microsoft.Windows.SDK.NET.dll", "WinRT.Runtime.dll", "NAudio.Core.dll", "NAudio.Wasapi.dll",
+    "System.Drawing.Common.dll", "README.md", "LICENSE", "third-party-notices/README.md",
 }
 
 
@@ -45,6 +47,9 @@ def verify(archive, runtime):
             or frameworks[0]["name"] != "Microsoft.NETCore.App"
             or frameworks[0]["version"].split(".")[0] != "10"):
         raise ValueError(f"expected shared Microsoft.NETCore.App 10: {frameworks}")
+    target = json.loads(archive.read(entries["voiceducker.deps.json"]))["runtimeTarget"]["name"]
+    if target.rsplit("/", 1)[-1] != runtime:
+        raise ValueError(f"unexpected target in VoiceDucker.deps.json: {target}")
     for name in ("VoiceDucker.exe", "Microsoft.UI.Xaml.dll"):
         with archive.open(entries[name.casefold()]) as stream:
             if pe_machine(stream) != MACHINES[runtime]:
