@@ -41,6 +41,18 @@ if (-not $Unsigned -and [string]::IsNullOrWhiteSpace($CertificateThumbprint)) {
     throw 'A signing certificate thumbprint is required for a signed MSIX.'
 }
 
+if ($Install) {
+    $targetArchitecture = $Architecture.ToLowerInvariant()
+    try {
+        $runtimeList = @(& dotnet --list-runtimes --arch $targetArchitecture 2>$null)
+        $hasRuntime = $LASTEXITCODE -eq 0 -and [bool]($runtimeList -cmatch '^Microsoft\.NETCore\.App 10\.0\.\d+ \[')
+    }
+    catch { $hasRuntime = $false }
+    if (-not $hasRuntime) {
+        throw "VoiceDucker needs Microsoft .NET Runtime 10 (Microsoft.NETCore.App) for Windows $targetArchitecture. Install it from https://dotnet.microsoft.com/en-us/download/dotnet/10.0 before installing this MSIX."
+    }
+}
+
 $root = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $project = Join-Path $root 'VoiceDucker.csproj'
 $manifest = [xml](Get-Content -LiteralPath (Join-Path $root 'Package.appxmanifest') -Raw)
@@ -89,7 +101,7 @@ New-Item -ItemType Directory -Path $packageDirectory -Force | Out-Null
 $arguments = @(
     'msbuild', $project, '/restore', '/t:Clean,Build',
     "/p:Configuration=$Configuration", "/p:Platform=$Architecture",
-    "/p:RuntimeIdentifier=$runtime", '/p:SelfContained=true',
+    "/p:RuntimeIdentifier=$runtime", '/p:SelfContained=false',
     '/p:WindowsPackageType=MSIX', '/p:GenerateAppxPackageOnBuild=true',
     '/p:UapAppxPackageBuildMode=SideloadOnly', '/p:AppxBundle=Never',
     "/p:AppxPackageDir=$packageDirectory\", '/p:PublishReadyToRun=false',
