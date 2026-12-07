@@ -1,5 +1,10 @@
 # Releasing VoiceDucker
 
+> **File name** `RELEASING.md`<br>
+> **Full path** [GitHub copy](https://github.com/umbertotechnopreneur/VoiceDucker/blob/main/docs/RELEASING.md) (filesystem path not applicable to the online edition)<br>
+> **Path relative to the VoiceDucker repository root** `docs/RELEASING.md`
+
+
 The current public portable version is **0.2.0**, with tag **v0.2.0-stable**.
 The older 1.0.x values were development/MSIX build numbers. Do not install this
 portable release as a downgrade over an existing development MSIX.
@@ -16,9 +21,11 @@ pwsh -NoProfile -File scripts/package-portable.ps1 -Runtime win-arm64
 ```
 
 Do not pass `-Run` to prepare a release. Existing running applications are not
-stopped. ZIPs include the app, its companion runtimes, README, MIT license,
-screenshot and notices copied from restored NuGet dependencies. Keep each ZIP's
-companion files together. Packaging refuses to overwrite an existing ZIP.
+stopped. ZIPs include VoiceDucker, its Windows App SDK and audio libraries, the README,
+MIT license, screenshot and dependency notices. The packager opens each ZIP and checks
+the shared .NET framework declaration, the CPU architecture of the app and WinUI,
+the application files and the absence of bundled .NET runtime binaries.
+Keep the files together when extracting. Packaging refuses to overwrite an existing ZIP.
 
 ## GitHub
 
@@ -36,6 +43,12 @@ Release dependency verification reports identify the reused evidence; they are n
 new malware scans or a guarantee that the application is secure.
 A build, a passing archive check, and an interactive audio check are separate
 facts. ARM64 runtime behavior needs an ARM64 machine.
+
+Release notes for a framework-dependent build identify the shared **Microsoft .NET Runtime 10 for Windows**
+(`Microsoft.NETCore.App`) and both supported ZIP architectures, x64 and Arm64. Users with the matching
+runtime can extract and run the ZIP immediately. Others can install the matching runtime separately
+from [Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
+The release workflow adds this requirement when it creates a new release.
 
 Existing tags and release assets are never replaced by the workflow.
 The release has no telemetry, signing certificate, or public MSIX package.
@@ -96,7 +109,7 @@ Windows x64 and ARM64 installers use `InstallerType: zip`,
 `NestedInstallerType: portable`, and `NestedInstallerFiles` pointing to
 `VoiceDucker.exe`. Set `ArchiveBinariesDependOnPath: true` and omit
 `PortableCommandAlias`: the .NET app host must run from its installation folder
-to find `VoiceDucker.dll` and the companion runtimes. WinGet adds that folder to
+to find `VoiceDucker.dll` and its Windows App SDK and other application libraries. WinGet adds that folder to
 PATH; the launch command is `VoiceDucker.exe` in a newly opened terminal.
 Minimum Windows version:
 `10.0.22000.0`. Do not hash a separately rebuilt ZIP: use the published bytes.
@@ -119,3 +132,7 @@ in Windows Sandbox; keep microphone input disabled during this packaging check.
 
 References: [submission](https://learn.microsoft.com/en-us/windows/package-manager/package/repository)
 and [archive manifest schema](https://github.com/microsoft/winget-pkgs/blob/master/doc/manifest/schema/1.12.0/installer.md).
+
+> **File name** `RELEASING.md`<br>
+> **Full path** [GitHub copy](https://github.com/umbertotechnopreneur/VoiceDucker/blob/main/docs/RELEASING.md) (filesystem path not applicable to the online edition)<br>
+> **Path relative to the VoiceDucker repository root** `docs/RELEASING.md`

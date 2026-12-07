@@ -25,6 +25,7 @@ VBWR E -->
     <PublishProfile Condition="Exists('Properties\PublishProfiles\win-$(Platform).pubxml')">win-$(Platform).pubxml</PublishProfile>
     <UseWinUI>true</UseWinUI>
     <WindowsPackageType>None</WindowsPackageType>
+    <SelfContained>false</SelfContained>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <GenerateAppxPackageOnBuild>false</GenerateAppxPackageOnBuild>
     <WinUISDKReferences>false</WinUISDKReferences>

@@ -11,19 +11,8 @@ $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $assets = Get-Content (Join-Path $root 'artifacts/obj/project.assets.json') -Raw | ConvertFrom-Json
 $pins = Get-Content (Join-Path $root 'docs/dependency-imports.json') -Raw | ConvertFrom-Json -AsHashtable
-$runtimeId = "Microsoft.NETCore.App.Runtime.$Runtime"
-$runtimeDownload = @($assets.project.frameworks.PSObject.Properties.Value.downloadDependencies |
-    Where-Object { $_.name -ceq $runtimeId })
-if ($runtimeDownload.Count -ne 1 -or $runtimeDownload[0].version -notmatch '^\[([^,]+), \1\]$') {
-    throw "Could not determine the exact restored runtime version for $runtimeId."
-}
-$runtimeVersion = $Matches[1]
 $packages = @($assets.libraries.PSObject.Properties | Where-Object { $_.Value.type -eq 'package' } |
     ForEach-Object { [pscustomobject]@{ Name = $_.Name; Path = $_.Value.path } })
-$packages += [pscustomobject]@{
-    Name = "Microsoft.NETCore.App.Runtime.$Runtime/$runtimeVersion"
-    Path = "microsoft.netcore.app.runtime.$Runtime/$runtimeVersion"
-}
 foreach ($package in @($packages | Sort-Object Name -Unique)) {
     $known = $pins.packages[$package.Name]
     if (-not $known) { throw "No pinned hash for $($package.Name). Stage and scan this new import before building." }

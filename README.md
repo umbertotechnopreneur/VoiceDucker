@@ -1,5 +1,10 @@
 # VoiceDucker
 
+> **File name** `README.md`<br>
+> **Full path** [GitHub copy](https://github.com/umbertotechnopreneur/VoiceDucker/blob/main/README.md) (filesystem path not applicable to the online edition)<br>
+> **Path relative to the VoiceDucker repository root** `README.md`
+
+
 [![Windows build status](https://github.com/umbertotechnopreneur/VoiceDucker/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/umbertotechnopreneur/VoiceDucker/actions/workflows/build.yml)
 ![Platform: Windows 11](https://img.shields.io/badge/platform-Windows_11-0078D4)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2EA44F)](LICENSE)
@@ -60,9 +65,12 @@ See the [release notes](docs/releases/0.2.0.md) for details.
 
 1. On **Windows 11**, download a ZIP from [GitHub Releases](https://github.com/umbertotechnopreneur/VoiceDucker/releases).
    Choose **x64** for most PCs, or **ARM64** for Windows on ARM.
-2. Extract the whole ZIP. Open `VoiceDucker.exe`. Keep the files together.
-3. Play some music. Press **Enable**.
-4. Speak. The music gets quieter. Pause, and it slowly comes back.
+2. Framework-dependent ZIPs use the shared **Microsoft .NET Runtime 10 for Windows** (`Microsoft.NETCore.App`).
+   If you already have a compatible runtime matching the ZIP architecture, you can use the ZIP immediately.
+   Otherwise, install the matching **x64** or **Arm64** runtime from [Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
+3. Extract the whole ZIP. Open `VoiceDucker.exe`. Keep the files together.
+4. Play some music. Press **Enable**.
+5. Speak. The music gets quieter. Pause, and it slowly comes back.
 
 Press **Disable** to stop. The microphone starts **off** unless you explicitly
 turn on **Enable microphone on startup**.
@@ -249,3 +257,7 @@ To learn what VibeWare means and why I created it, read the [VibeWare manifesto]
   </a><br>
   <em>Human Intent, AI Execution, Plenty of Token</em>
 </p>
+
+> **File name** `README.md`<br>
+> **Full path** [GitHub copy](https://github.com/umbertotechnopreneur/VoiceDucker/blob/main/README.md) (filesystem path not applicable to the online edition)<br>
+> **Path relative to the VoiceDucker repository root** `README.md`
